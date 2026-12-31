@@ -9,18 +9,23 @@ source.include_exts = py,png,jpg,jpeg,ttf,wav,mp3
 
 version = 1.0
 
-requirements = python3,pygame
+requirements = python3==3.10.12,hostpython3==3.10.12,pygame-ce
 
 orientation = landscape
 fullscreen = 1
 
-android.arch = arm64-v8a
-android.minapi = 23
+android.archs = arm64-v8a
 android.api = 35
+android.minapi = 23
 android.ndk = 25b
+android.ndk_api = 23
 
 android.skip_update = True
 android.accept_sdk_license = True
+
+p4a.fork = AnGlonchas
+p4a.branch = develop
+p4a.commit = a54e9af8dcb5616f361c74cd2fbc5cb4c7ae952b
 
 [buildozer]
 
