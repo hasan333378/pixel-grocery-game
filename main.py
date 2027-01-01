@@ -3,6 +3,8 @@ import pygame
 import random
 import sys
 import re
+import os
+import math
 
 pygame.init()
 pygame.font.init()
@@ -10,7 +12,7 @@ pygame.font.init()
 # تنظیمات صفحه
 screen = pygame.display.set_mode((0, 0), pygame.FULLSCREEN)
 WIDTH, HEIGHT = screen.get_size()
-pygame.display.set_caption("Pixel Grocery Store")
+pygame.display.set_caption("my shop")
 clock = pygame.time.Clock()
 
 # رنگ‌ها
@@ -829,7 +831,76 @@ def handle_click(position, button_rects):
 
             return
 
+# صفحه بارگذاری My Shop
+loading_path = os.path.join(
+    os.path.dirname(os.path.abspath(__file__)),
+    "loading.png"
+)
 
+loading_image = pygame.image.load(loading_path).convert()
+
+# حفظ نسبت تصویر و پوشاندن صفحه
+img_width, img_height = loading_image.get_size()
+
+scale = max(
+    WIDTH / img_width,
+    HEIGHT / img_height
+)
+
+new_width = int(img_width * scale)
+new_height = int(img_height * scale)
+
+loading_image = pygame.transform.smoothscale(
+    loading_image,
+    (new_width, new_height)
+)
+
+loading_rect = loading_image.get_rect(
+    center=(WIDTH // 2, HEIGHT // 2)
+)
+
+loading_start = pygame.time.get_ticks()
+loading_duration = 3000
+
+loading_running = True
+
+while loading_running:
+
+    for event in pygame.event.get():
+        if event.type == pygame.QUIT:
+            loading_running = False
+            running = False
+
+    screen.fill((0, 0, 0))
+    screen.blit(loading_image, loading_rect)
+
+    elapsed = pygame.time.get_ticks() - loading_start
+
+    # سه نقطه متحرک
+    for i in range(3):
+
+        phase = (elapsed / 250 + i * 0.9) % (2 * math.pi)
+
+        pulse = (math.sin(phase) + 1) / 2
+
+        radius = int(7 + pulse * 7)
+
+        x = WIDTH // 2 + (i - 1) * 38
+        y = int(HEIGHT * 0.72)
+
+        pygame.draw.circle(
+            screen,
+            (255, 205, 65),
+            (x, y),
+            radius
+        )
+
+    pygame.display.flip()
+    clock.tick(30)
+
+    if elapsed >= loading_duration:
+        loading_running = False
+        
 # حلقه اصلی بازی
 while running:
 
