@@ -11,7 +11,7 @@ version = 1.0
 
 requirements = python3==3.10.12,hostpython3==3.10.12,pygame-ce
 
-orientation = landscape
+orientation = portrait
 fullscreen = 1
 
 android.archs = arm64-v8a
