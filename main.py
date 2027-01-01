@@ -1,3 +1,4 @@
+
 import pygame
 import random
 import sys
@@ -649,21 +650,24 @@ def draw_shop_background():
     )
 
     # قفسه چوبی
+    shelf_x = WIDTH - 190
+    shelf_width = 180
+
     for y in [515, 590, 660]:
         pygame.draw.rect(
             screen, (110, 65, 30),
-            (360, y, 200, 12)
+            (shelf_x, y, shelf_width, 12)
         )
 
     # پایه‌های عمودی قفسه
     pygame.draw.rect(
         screen, (80, 45, 20),
-        (355, 495, 8, 177)
+        (shelf_x - 5, 495, 8, 177)
     )
 
     pygame.draw.rect(
         screen, (80, 45, 20),
-        (557, 495, 8, 177)
+        (shelf_x + shelf_width - 3, 495, 8, 177)
     )
 
     # نمایش مشتری
