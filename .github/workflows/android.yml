@@ -95,7 +95,7 @@ jobs:
           python -m py_compile main.py
           echo "Project files verified"
 
-            - name: Prepare Release Keystore
+      - name: Prepare Release Keystore
         env:
           KEYSTORE_BASE64: ${{ secrets.MYSHOP_KEYSTORE_BASE64 }}
         run: |
