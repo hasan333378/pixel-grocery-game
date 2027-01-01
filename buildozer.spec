@@ -2,6 +2,7 @@
 
 title = my shop
 icon.filename = %(source.dir)s/icon.png
+presplash.filename = %(source.dir)s/loading.png
 package.name = pixelgrocery
 package.domain = org.hasan333378
 
