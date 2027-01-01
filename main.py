@@ -1,4 +1,3 @@
-
 import pygame
 import random
 import sys
@@ -697,8 +696,7 @@ def draw_back_button():
 
     return back_button
 
-
-# رسم صفحه محصولات
+#رسم صفحه محصولات
 def draw_game():
     screen.fill(BG)
 
@@ -708,14 +706,9 @@ def draw_game():
     )
 
     draw_text(shop_name, 15, 10, YELLOW, big_font)
-
-    # موجودی سکه در بالای سمت راست
     draw_balance()
-
-    # نمایش پیام
     draw_top_message()
 
-    # نمایش محصولات
     for i, (name, rect) in enumerate(cards):
 
         pygame.draw.rect(
@@ -733,33 +726,33 @@ def draw_game():
         )
 
         draw_fruit(
-            rect.x + 30,
-            rect.y + rect.height // 2,
+            rect.x + 28,
+            rect.y + 35,
             name,
             fruit_colors[i]
         )
 
         draw_text(
             name,
-            rect.x + 150, rect.y + 8
+            rect.x + 55, rect.y + 8,
+            WHITE, small_font
         )
 
         draw_text(
             f"قیمت: {fruits[name]} سکه",
-            rect.x + 200, rect.y + 80,
+            rect.x + 55, rect.y + 43,
             YELLOW, small_font
         )
 
         draw_text(
             f"موجودی: {inventory[name]} عدد",
-            rect.x + 200, rect.y + 130,
+            rect.x + 55, rect.y + 76,
             WHITE, small_font
         )
 
-    # دکمه‌ها
     y = HEIGHT - button_height - 18
-    gap = 10
-    width = (WIDTH - 5 * gap) // 4
+    gap = 8
+    width = (WIDTH - 4 * gap) // 3
 
     buttons = [
         ("خرید", GREEN),
