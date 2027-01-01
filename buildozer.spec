@@ -1,13 +1,14 @@
 [app]
 
-title = Pixel Grocery Store
+title = my shop
+icon.filename = %(source.dir)s/icon.png
 package.name = pixelgrocery
 package.domain = org.hasan333378
 
 source.dir = .
 source.include_exts = py,png,jpg,jpeg,ttf,wav,mp3
 
-version = 1.0
+version = 1.3
 
 requirements = python3==3.10.12,hostpython3==3.10.12,pygame-ce
 
